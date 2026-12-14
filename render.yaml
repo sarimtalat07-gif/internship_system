@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: icms-internship-portal
+    runtime: python
+    plan: free
+    buildCommand: "bash build.sh"
+    startCommand: "DJANGO_SETTINGS_MODULE=internship_system.settings_render gunicorn internship_system.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: DJANGO_SETTINGS_MODULE
+        value: "internship_system.settings_render"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: "admin"
+      - key: DJANGO_SUPERUSER_EMAIL
+        value: "admin@example.com"
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
